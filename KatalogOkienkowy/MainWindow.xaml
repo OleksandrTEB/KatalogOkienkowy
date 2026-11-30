@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogOkienkowy"
         mc:Ignorable="d"
-        Title="Katalog Okienkowy" Height="600" Width="1000">
+        Title="Katalog Okienkowy" Height="600" Width="1000" Closing="ZamykanieOkna">
 
 
     <!-- nowy layout w oparciu o grid -->
@@ -92,8 +92,8 @@
                            Text="0" 
                            FontSize="14"/>
             </StackPanel>
-            <Button Grid.Row="0" Grid.Column="2" Content="Usuń" Margin="0 0 5 0"/>
-            <Button Grid.Row="0" Grid.Column="3" Content="Zamknij" Margin="5 0 0 0"/>
+            <Button Grid.Row="0" Grid.Column="2" Content="Usuń" Margin="0 0 5 0" Click="UsunPrdukt"/>
+            <Button Grid.Row="0" Grid.Column="3" Content="Zamknij" Margin="5 0 0 0" Click="ZamknijProgram"/>
         </Grid>
     </Grid>
     <!-- stary layout
