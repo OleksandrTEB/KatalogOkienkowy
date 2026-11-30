@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 
 
 namespace KatalogOkienkowy
@@ -42,8 +43,34 @@ namespace KatalogOkienkowy
         {
             if (_produkty.Count > 0)
             {
-                _produkty.RemoveAt(_produkty.Count - 1);
-                AktualizujStatystyki();
+                Produkt currentProduct = _produkty[_produkty.Count - 1];
+
+                MessageBoxResult result = MessageBox.Show(
+                            "Usuwanie produktu",
+                            $"Czy chces usunąć: {currentProduct.Nazwa}",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question
+                            );
+                if (result == MessageBoxResult.Yes)
+                {
+                    _produkty.Remove(currentProduct);
+                    AktualizujStatystyki();
+                }
+
+                if (_produkty.Count <= 0)
+                {
+                    Button btn = (Button)sender;
+                    btn.IsEnabled = false;
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Niema pruduktuw do usuwania",
+                    "BrakProduktuw",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
+                    );
             }
         }
 
@@ -55,7 +82,13 @@ namespace KatalogOkienkowy
 
         private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show("Zamknacz katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show(
+                "Zamknacz katalog?",
+                "Zamykanie",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+                );
+
             if (result == MessageBoxResult.No)
             {
                 e.Cancel = true;
