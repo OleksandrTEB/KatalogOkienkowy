@@ -41,6 +41,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -48,27 +49,43 @@
             </Grid.ColumnDefinitions>
             <!-- nazwa produktu -->
             <TextBlock Grid.Row="0" Grid.Column="0" Text="Nazwa produktu:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaNazwy"/>
             <!-- cena produktu -->
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaNazwy"/>
             <!-- ilość produktu -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaNazwy"/>
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center"/>
-            <ComboBox x:Name="ComboBoxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0 10">
+            <ComboBox
+                x:Name="ComboBoxKategoriaProduktu"
+                Grid.Row="3"
+                Grid.Column="1"
+                Margin="0 10"
+                SelectionChanged="NovyProdukkZmianaPodladu">
                 <ComboBoxItem Content="Kategoria 1"/>
                 <ComboBoxItem Content="Kategoria 2"/>
                 <ComboBoxItem Content="Kategoria 3"/>
             </ComboBox>
             <!-- dostępność produktu -->
             <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10" 
-                      Content="Produkt dostępny" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      Content="Produkt niedostępny" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      x:Name="CheckboxDostempnoscProduktu"
+                      Checked="ZmianaDostempnosci"
+                      Unchecked="ZmianaDostempnosci"/>
             <Button Grid.Row="5" Grid.Column="0" Margin="0 10"
-                    Grid.ColumnSpan="2" 
+                    Grid.ColumnSpan="2"
+                    x:Name="PrzyciskDodaj"
                     Content="Dodaj" />
+            <TextBlock x:Name="EtykietaPodglad"
+                       Grid.Row="6" Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       Text="Podgląd"/>
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>

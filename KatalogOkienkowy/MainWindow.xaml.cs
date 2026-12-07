@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 
 namespace KatalogOkienkowy
@@ -32,6 +33,8 @@ namespace KatalogOkienkowy
             //dopisek.FontSize = 14;
             //stackpanel musi miec x:Name żeby to zadziałało
             //GlownyStackPanel.Children.Add(dopisek);
+
+            PrzyciskDodaj.IsEnabled = false;
         }
 
         private void ZamknijProgram(object sender, RoutedEventArgs e)
@@ -93,6 +96,81 @@ namespace KatalogOkienkowy
             {
                 e.Cancel = true;
             }
+        }
+
+        private void NovyProdukkZmianaPodladu(object sender, SelectionChangedEventArgs e)
+        {
+            if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
+            {
+                string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategirii";
+
+                GenerujPodglad();
+            }
+        }
+
+        private void ZmianaDostempnosci(object sender, RoutedEventArgs e)
+        {
+            if(CheckboxDostempnoscProduktu.IsChecked == true)
+            {
+                CheckboxDostempnoscProduktu.Content = "Produkt Dostępny";
+            }
+            else
+            {
+                CheckboxDostempnoscProduktu.Content = "Produkt niedostępny";
+            }
+
+            GenerujPodglad();
+        }
+
+        private void ZmianaNazwy(object sender, TextChangedEventArgs e)
+        {
+            TextBox pole = (TextBox)sender;
+
+            if (pole == TextBoxNazwaProduktu)
+            {
+                bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                TextBoxNazwaProduktu.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+            }
+
+            if (pole == TextBoxCenaProduktu  || pole == TextBoxIloscProduktu)
+            {
+                bool poprawneDane = true;
+                if (pole.Text == "") poprawneDane = false;
+                if (double.TryParse(pole.Text, out double wynik))
+                {
+                    if (wynik < 0) poprawneDane = false;
+                }
+                else
+                {
+                    poprawneDane = false;
+                }
+
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+            }
+
+            if (TextBoxNazwaProduktu.Background == Brushes.White
+                && TextBoxCenaProduktu.Background == Brushes.White
+                && TextBoxIloscProduktu.Background == Brushes.White)
+            {
+                PrzyciskDodaj.IsEnabled = true;
+            }
+            else
+            {
+                PrzyciskDodaj.IsEnabled = false;
+            }
+
+            GenerujPodglad();
+        }
+
+        public void GenerujPodglad()
+        {
+            string podgladProduktu = string.Empty;
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, \n";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, \n";
+            podgladProduktu += $"Ilosc: {TextBoxIloscProduktu.Text}, \n";
+            podgladProduktu += $"Kategoria: {ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem}, \n";
+            podgladProduktu += $"Dostępnosc: {CheckboxDostempnoscProduktu.IsChecked == true} \n";
+            EtykietaPodglad.Text = podgladProduktu;
         }
     }
 }
