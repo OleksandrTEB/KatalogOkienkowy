@@ -19,6 +19,9 @@
                 }
             }
         }
+
+        public bool Dostempny { get; set; }
+
         private double _cena;
         public double Cena
         {

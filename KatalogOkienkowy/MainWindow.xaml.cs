@@ -172,5 +172,61 @@ namespace KatalogOkienkowy
             podgladProduktu += $"Dostępnosc: {CheckboxDostempnoscProduktu.IsChecked == true} \n";
             EtykietaPodglad.Text = podgladProduktu;
         }
+
+        private void DodajProdukt(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TextBoxNazwaProduktu.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            string nazwa = TextBoxNazwaProduktu.Text;
+            if (double.TryParse(TextBoxCenaProduktu.Text, out double cena) == false || cena < 0)
+            {
+                MessageBox.Show("Cena produktu musi być liczbą nieujemną.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (int.TryParse(TextBoxIloscProduktu.Text, out int ilosc) == false || ilosc < 0)
+            {
+                MessageBox.Show("Ilość produktu musi być liczbą całkowitą nieujemną.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (ComboBoxKategoriaProduktu.SelectedItem is not ComboBoxItem wybranaPozycja)
+            {
+                MessageBox.Show("Nie wybrano kategorii produktu.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string kategoria = wybranaPozycja.Content.ToString() ?? "Brak kategorii";
+            bool dostepny = CheckboxDostempnoscProduktu.IsChecked == true;
+            Produkt nowyProdukt = new Produkt(nazwa, cena, kategoria, ilosc);
+            nowyProdukt.Dostempny = dostepny;
+            _produkty.Add(nowyProdukt);
+            AktualizujStatystyki();
+            WyczyscFormularz();
+            EtykietaKomunikat.Text = $"Dodano produkt: {nazwa}";
+        }
+
+        private void WyczyscFormularz()
+        {
+            TextBoxNazwaProduktu.Text = string.Empty;
+            TextBoxCenaProduktu.Text = string.Empty;
+            TextBoxIloscProduktu.Text = string.Empty;
+            ComboBoxKategoriaProduktu.SelectedItem = -1;
+            CheckboxDostempnoscProduktu.IsChecked = false;
+            EtykietaPodglad.Text = string.Empty;
+            TextBoxNazwaProduktu.Focus();
+        }
+
+        // kliknięcie "Odśwież" - ponownie liczymy liczbę produktów i wartość magazynu
+        private void OdswiezStatystyki(object sender, RoutedEventArgs e)
+        {
+            AktualizujStatystyki();
+        }
+
+        // kliknięcie "Wyczyść" - formularz wraca do stanu początkowego, komunikat znika
+        private void WyczyscKlik(object sender, RoutedEventArgs e)
+        {
+            WyczyscFormularz();
+            EtykietaKomunikat.Text = "";
+        }
     }
 }
